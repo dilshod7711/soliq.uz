@@ -1,10 +1,8 @@
-import BottomTab from "@/src/components/bottomTab";
 import { FontAwesome5 } from "@expo/vector-icons";
 import Entypo from "@expo/vector-icons/Entypo";
 import EvilIcons from "@expo/vector-icons/EvilIcons";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import { useRouter } from "expo-router";
 
 import { useState } from "react";
 import {
@@ -17,7 +15,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
-  const navigate = useRouter();
   const [refreshing, setRefreshing] = useState(false);
 
   const onRefresh = () => {
@@ -26,14 +23,14 @@ export default function HomeScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: "#0F1B2B" }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#0a111a" }}>
       {/*  */}
       <ScrollView
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 100 }}
+        contentContainerStyle={{ paddingBottom: 70 }}
       >
         {/* ================================== */}
         <View style={styles.container}>
@@ -267,8 +264,6 @@ export default function HomeScreen() {
 
         {/* /================= */}
       </ScrollView>
-
-      <BottomTab />
     </SafeAreaView>
   );
 }
@@ -381,27 +376,30 @@ const styles = StyleSheet.create({
   },
   cardsStyle: {
     backgroundColor: "#1e293bfb",
-    width: 120,
-    height: 110,
-    borderRadius: 16,
+    width: 125,
+    height: 100,
+    borderRadius: 12,
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
     gap: 8,
+    padding: 8,
   },
   cardsTextStyle: {
     color: "#fff",
-    fontSize: 14,
+    fontSize: 12,
     textAlign: "center",
+    fontWeight: "bold",
   },
   ParentCardsStyle: {
     marginTop: 10,
-    paddingLeft: 8,
     display: "flex",
     flexWrap: "wrap",
     flexDirection: "row",
-    gap: 9,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
   },
   tavsiyaBox: {
     backgroundColor: "#1e293bfb",
@@ -417,6 +415,9 @@ const styles = StyleSheet.create({
   },
   tavsiyaTextStyle: {
     color: "#fff",
+    fontSize: 12,
+    padding: 2,
+    fontWeight: "bold",
   },
   tavsiyaDiora: {
     width: 45,

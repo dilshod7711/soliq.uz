@@ -5,15 +5,13 @@ import {
   MaterialCommunityIcons,
   MaterialIcons,
 } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 function BottomTab() {
-  const navigate = useRouter();
   return (
     <>
       <View style={styles.BottomTab}>
         <View style={styles.BottomDioraStyle}>
-          <TouchableOpacity onPress={() => navigate.push("/")}>
+          <TouchableOpacity>
             <Entypo name="home" size={24} color="#9CA3AF" />
           </TouchableOpacity>
         </View>
@@ -28,7 +26,7 @@ function BottomTab() {
           />
         </View>
         <View style={styles.BottomDioraStyle}>
-          <TouchableOpacity onPress={() => navigate.push("/monitoring")}>
+          <TouchableOpacity>
             <FontAwesome5
               name="watchman-monitoring"
               size={24}
