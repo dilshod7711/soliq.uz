@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   },
   permissionContainer: {
     flex: 1,
-    backgroundColor: "#0F1B2B",
+    backgroundColor: "#0a111a",
     justifyContent: "center",
     alignItems: "center",
   },

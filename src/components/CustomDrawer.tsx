@@ -81,7 +81,7 @@ const MenuItem = ({ icon, label }: { icon: any; label: string }) => (
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#16212e",
+    backgroundColor: "#0a111a",
   },
   header: {
     paddingTop: 50,

@@ -159,7 +159,7 @@ const XizmatlarScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0F1B2B",
+    backgroundColor: "#0a111a",
   },
   scrollContent: {
     padding: 12,
