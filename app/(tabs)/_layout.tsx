@@ -1,3 +1,9 @@
+import {
+  FontAwesome,
+  FontAwesome5,
+  MaterialCommunityIcons,
+  MaterialIcons,
+} from "@expo/vector-icons";
 import Entypo from "@expo/vector-icons/Entypo";
 import { Tabs } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -10,7 +16,7 @@ function TabsLayout() {
           screenOptions={{
             headerShown: false,
             tabBarShowLabel: false,
-            tabBarActiveTintColor: "#fff",
+            tabBarActiveTintColor: "#0cc3b7",
             tabBarInactiveTintColor: "#9CA3AF",
             tabBarStyle: {
               backgroundColor: "#1e293bfb",
@@ -34,34 +40,50 @@ function TabsLayout() {
             }}
           />
           <Tabs.Screen
-            name="profile"
+            name="profile/index"
             options={{
               tabBarIcon: ({ color, size }) => (
-                <Entypo name="user" size={size || 24} color={color} />
+                <FontAwesome
+                  name="user-circle-o"
+                  size={size || 24}
+                  color={color}
+                />
               ),
             }}
           />
           <Tabs.Screen
-            name="scaner"
+            name="scaner/index"
             options={{
               tabBarIcon: ({ color, size }) => (
-                <Entypo name="camera" size={size || 24} color={color} />
+                <MaterialCommunityIcons
+                  name="qrcode-scan"
+                  size={size || 24}
+                  color={color}
+                />
               ),
             }}
           />
           <Tabs.Screen
-            name="monitoring"
+            name="monitoring/index"
             options={{
               tabBarIcon: ({ color, size }) => (
-                <Entypo name="bar-graph" size={size || 24} color={color} />
+                <FontAwesome5
+                  name="watchman-monitoring"
+                  size={size || 24}
+                  color={color}
+                />
               ),
             }}
           />
           <Tabs.Screen
-            name="xizmatlar"
+            name="xizmatlar/index"
             options={{
               tabBarIcon: ({ color, size }) => (
-                <Entypo name="tools" size={size || 24} color={color} />
+                <MaterialIcons
+                  name="medical-services"
+                  size={size || 24}
+                  color={color}
+                />
               ),
             }}
           />
