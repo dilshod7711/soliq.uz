@@ -11,7 +11,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <QueryClientProvider client={queryClient}>
-        <StatusBar backgroundColor={"#1e293bff"} />
+        <StatusBar backgroundColor={"#1e293bf3"} />
         <Drawer
           drawerContent={(props) => <CustomDrawer {...props} />}
           screenOptions={{
