@@ -65,6 +65,12 @@ function TabsLayout() {
               ),
             }}
           />
+          <Tabs.Screen
+            name="xizmatlar/[id]"
+            options={{
+              href: null,
+            }}
+          />
         </Tabs>
       </SafeAreaView>
     </>

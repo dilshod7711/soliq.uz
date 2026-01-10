@@ -2,6 +2,7 @@ import API from "@/src/api/APi";
 import { Iuser } from "@/src/types";
 import EvilIcons from "@expo/vector-icons/EvilIcons";
 import { useQuery } from "@tanstack/react-query";
+import { router } from "expo-router";
 import React, { useState } from "react";
 import {
   ScrollView,
@@ -22,7 +23,7 @@ const XizmatlarScreen = () => {
     "Personal xizmatlar",
     "Umumiy xizmatlar",
     "To'lovlar ",
-    "Xodimlar uchun",
+    "Xodim uchun",
   ];
 
   const { data: users } = useQuery<Iuser[]>({
@@ -33,7 +34,10 @@ const XizmatlarScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
         <View>
           <Text style={styles.xizmatText}>Xizmatlar</Text>
 
@@ -75,6 +79,77 @@ const XizmatlarScreen = () => {
               </TouchableOpacity>
             ))}
           </ScrollView>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Soliqlarim</Text>
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{users?.length || 0}</Text>
+            </View>
+          </View>
+
+          <View style={styles.xizmatlarCardParent}>
+            {users?.slice(2, 7).map((user) => (
+              <TouchableOpacity
+                onPress={() => router.push(`/xizmatlar/${user.id}`)}
+                style={styles.xizmatlarCard}
+                key={user.id}
+              >
+                <Text
+                  style={{
+                    fontSize: 18,
+                    fontWeight: "bold",
+                    color: "#ffffffd9",
+                  }}
+                >
+                  {user?.username}
+                </Text>
+                <Text
+                  style={{
+                    fontSize: 10,
+                    fontWeight: "bold",
+                    color: "#ffffff7c",
+                  }}
+                >
+                  {user?.email}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Keshbek va imtiyozlar</Text>
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{6}</Text>
+            </View>
+          </View>
+
+          <View style={styles.xizmatlarCardParent}>
+            {users?.slice(2, 8).map((user) => (
+              <TouchableOpacity
+                onPress={() => router.push(`/xizmatlar/${user.id}`)}
+                style={styles.xizmatlarCard}
+                key={user.id}
+              >
+                <Text
+                  style={{
+                    fontSize: 16,
+                    fontWeight: "bold",
+                    color: "#ffffffd9",
+                  }}
+                >
+                  {user?.address?.city}
+                </Text>
+                <Text
+                  style={{
+                    fontSize: 10,
+                    fontWeight: "bold",
+                    color: "#ffffff7c",
+                  }}
+                >
+                  {user?.address?.street}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -85,7 +160,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#0F1B2B",
+  },
+  scrollContent: {
     padding: 12,
+    paddingBottom: 100,
   },
   xizmatText: {
     color: "#fff",
@@ -114,15 +192,15 @@ const styles = StyleSheet.create({
   filterScrollContent: {
     flexDirection: "row",
     gap: 8,
+    marginBottom: 20,
   },
   xizmatFilter: {
     backgroundColor: "#1e293bfb",
-    paddingHorizontal: 16,
+    paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    minWidth: 80,
   },
   xizmatFilterActive: {
     backgroundColor: "#fff",
@@ -134,6 +212,46 @@ const styles = StyleSheet.create({
   },
   filterTextActive: {
     color: "#1e293bfb",
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 16,
+    marginTop: 12,
+    gap: 8,
+  },
+  sectionTitle: {
+    color: "#fff",
+    fontWeight: "bold",
+    fontSize: 18,
+  },
+  badge: {
+    backgroundColor: "#1e293bfb",
+    borderRadius: 12,
+    minWidth: 24,
+    height: 24,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 8,
+  },
+  badgeText: {
+    color: "#fff",
+    fontSize: 12,
+    fontWeight: "bold",
+  },
+  xizmatlarCard: {
+    minWidth: 120,
+    height: 120,
+    backgroundColor: "#1e293bfb",
+    borderRadius: 12,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  xizmatlarCardParent: {
+    flexWrap: "wrap",
+    flexDirection: "row",
+    gap: 8,
   },
 });
 
