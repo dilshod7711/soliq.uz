@@ -83,6 +83,7 @@ export default function ScanerQrCodePage() {
         <CameraView
           style={styles.camera}
           facing="back"
+          enableTorch={flashOn}
           onBarcodeScanned={scanned ? undefined : handleBarCodeScanned}
           barcodeScannerSettings={{
             barcodeTypes: ["qr"],
