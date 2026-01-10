@@ -80,7 +80,6 @@ const MonitoringScreen = () => {
           </View>
         </View>
 
-        {/* Ro'yxat boshlanishi */}
         <View style={styles.dateGroup}>
           <Text style={styles.dateHeader}>26 Dekabr 2025</Text>
           <TransactionItem title="Keshbek" amount="15 735.55" time="22:16" />

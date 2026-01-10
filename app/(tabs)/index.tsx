@@ -3,6 +3,8 @@ import Entypo from "@expo/vector-icons/Entypo";
 import EvilIcons from "@expo/vector-icons/EvilIcons";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import { useNavigation } from "@react-navigation/native";
+import { DrawerActions } from "@react-navigation/native";
 
 import { useState } from "react";
 import {
@@ -10,12 +12,14 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
+  const navigation = useNavigation();
 
   const onRefresh = () => {
     setRefreshing(true);
@@ -24,7 +28,6 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "#0a111a" }}>
-      {/*  */}
       <ScrollView
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -34,7 +37,6 @@ export default function HomeScreen() {
       >
         {/* ================================== */}
         <View style={styles.container}>
-          {/*  */}
           <View
             style={{
               flexDirection: "row",
@@ -43,9 +45,12 @@ export default function HomeScreen() {
             }}
           >
             <View style={styles.headerStyle}>
-              <View style={styles.buttonStyle}>
+              <TouchableOpacity 
+                style={styles.buttonStyle}
+                onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
+              >
                 <Entypo name="menu" size={24} color="white" />
-              </View>
+              </TouchableOpacity>
               <View>
                 <Text style={{ color: "white", fontWeight: "bold" }}>
                   DILSHODJON
@@ -152,44 +157,44 @@ export default function HomeScreen() {
             <View style={styles.cardsStyle}>
               <FontAwesome5
                 name="file-invoice-dollar"
-                size={18}
-                color="#9CA3AF"
+                size={20}
+                color="#0cc3b7"
               />
               <Text style={styles.cardsTextStyle}>Soliqlarim</Text>
             </View>
             <View style={styles.cardsStyle}>
-              <FontAwesome5 name="gift" size={18} color="#9CA3AF" />
+              <FontAwesome5 name="gift" size={20} color="#0cc3b7" />
               <Text style={styles.cardsTextStyle}>Keshbek va imtiyozlar</Text>
             </View>
             <View style={styles.cardsStyle}>
-              <FontAwesome5 name="handshake" size={18} color="#9CA3AF" />
+              <FontAwesome5 name="handshake" size={20} color="#0cc3b7" />
               <Text style={styles.cardsTextStyle}>Soliq hamkor</Text>
             </View>
             <View style={styles.cardsStyle}>
-              <FontAwesome5 name="chart-line" size={18} color="#9CA3AF" />
+              <FontAwesome5 name="chart-line" size={20} color="#0cc3b7" />
               <Text style={styles.cardsTextStyle}>Barqarorlik reytingi</Text>
             </View>
             <View style={styles.cardsStyle}>
-              <FontAwesome5 name="home" size={18} color="#9CA3AF" />
+              <FontAwesome5 name="home" size={20} color="#0cc3b7" />
               <Text style={styles.cardsTextStyle}>Mening uyim</Text>
             </View>
             <View style={styles.cardsStyle}>
-              <FontAwesome5 name="briefcase" size={18} color="#9CA3AF" />
+              <FontAwesome5 name="briefcase" size={20} color="#0cc3b7" />
               <Text style={styles.cardsTextStyle}>"Soliq" beznes</Text>
             </View>
             <View style={styles.cardsStyle}>
-              <FontAwesome5 name="user-tie" size={18} color="#9CA3AF" />
+              <FontAwesome5 name="user-tie" size={20} color="#0cc3b7" />
               <Text style={styles.cardsTextStyle}>Persolan xizmatlar</Text>
             </View>
             <View style={styles.cardsStyle}>
-              <FontAwesome5 name="cash-register" size={18} color="#9CA3AF" />
+              <FontAwesome5 name="cash-register" size={20} color="#0cc3b7" />
               <Text style={styles.cardsTextStyle}>To'lovlar</Text>
             </View>
             <View style={styles.cardsStyle}>
               <FontAwesome5
                 name="exclamation-circle"
                 size={18}
-                color="#9CA3AF"
+                color="#0cc3b7"
               />
               <Text style={styles.cardsTextStyle}>Mening jarimalarim</Text>
             </View>
