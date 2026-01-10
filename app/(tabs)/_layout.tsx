@@ -6,6 +6,7 @@ import {
 } from "@expo/vector-icons";
 import Entypo from "@expo/vector-icons/Entypo";
 import { Tabs } from "expo-router";
+import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 function TabsLayout() {
@@ -26,8 +27,8 @@ function TabsLayout() {
               left: 10,
               right: 10,
               borderRadius: 15,
-              height: 60,
-              paddingTop: 10,
+              height: 65,
+              paddingTop: 15,
             },
           }}
         >
@@ -54,12 +55,23 @@ function TabsLayout() {
           <Tabs.Screen
             name="scaner/index"
             options={{
-              tabBarIcon: ({ color, size }) => (
-                <MaterialCommunityIcons
-                  name="qrcode-scan"
-                  size={size || 24}
-                  color={color}
-                />
+              tabBarIcon: ({ color, size, focused }) => (
+                <View
+                  style={{
+                    width: 55,
+                    height: 55,
+                    borderRadius: 50,
+                    backgroundColor: focused ? "#0cc3b7" : "#0cc3b75c",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <MaterialCommunityIcons
+                    name="qrcode-scan"
+                    size={size || 24}
+                    color="#fff"
+                  />
+                </View>
               ),
             }}
           />
