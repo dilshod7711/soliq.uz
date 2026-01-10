@@ -47,7 +47,7 @@ export default function ScanerQrCodePage() {
   }) => {
     if (!scanned) {
       setScanned(true);
-      Alert.alert("QR Kod Skanlandi", `Ma'lumot: ${data}`, [
+      Alert.alert("QR Kod Skanerlandi", `Ma'lumot: ${data}`, [
         { text: "Bekor qilish", style: "cancel" },
         {
           text: "Yana skanerlash",
